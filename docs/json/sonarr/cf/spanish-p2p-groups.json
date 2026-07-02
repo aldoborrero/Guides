@@ -1,0 +1,19 @@
+{
+  "trash_id": "c374070919f2954187af8566201a1116",
+  "trash_scores": {
+    "spanish": 200
+  },
+  "name": "Spanish P2P Groups",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "Spanish P2P Groups",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": "\\b(GrupoTS|DragsterPS|HDOlimpo|DDLValencia|Adri)\\b"
+      }
+    }
+  ]
+}

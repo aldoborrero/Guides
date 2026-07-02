@@ -1,0 +1,28 @@
+{
+  "trash_id": "ecc61569fdab6c0586dab8dd51fbf3b1",
+  "trash_scores": {
+    "spanish": 0
+  },
+  "name": "Language: Not Spanish",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "Not Spanish",
+      "implementation": "LanguageSpecification",
+      "negate": true,
+      "required": false,
+      "fields": {
+        "value": 3
+      }
+    },
+    {
+      "name": "Not Spanish (Latino)",
+      "implementation": "LanguageSpecification",
+      "negate": true,
+      "required": false,
+      "fields": {
+        "value": 34
+      }
+    }
+  ]
+}

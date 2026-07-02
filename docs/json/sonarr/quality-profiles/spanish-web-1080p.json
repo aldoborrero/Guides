@@ -1,7 +1,7 @@
 {
   "trash_id": "f4d43cecb2d689b920c595242eedfb60",
   "name": "[Spanish] WEB-1080p",
-  "trash_description": "Spanish audio preferred (Castellano id 3 / Latino id 34), layered on the base WEB-1080p quality logic. DRAFT — validate scores against real releases.",
+  "trash_description": "Prefer Spanish audio (Castellano id 3 / Latino id 34, +title fallback) on the base WEB-1080p quality logic; falls back gracefully (no rejection CF, minFormatScore 0). DRAFT — validate scores against your releases.",
   "trash_url": "https://trash-guides.info/Sonarr/sonarr-setup-quality-profiles/#web-1080p",
   "group": 1,
   "upgradeAllowed": true,
@@ -110,8 +110,9 @@
     "Castellano": "9c3f6f8b6811693680339fba324370e3",
     "Latino": "908b06e60bc57e7cbb1246694de06af5",
     "Language: Original + Spanish": "58011425cad167d7cbf40b8dc673949d",
+    "Spanish P2P Groups": "c374070919f2954187af8566201a1116",
     "MULTi": "7ba05c6e0e14e793538174c679126996"
   },
   "trash_score_set": "spanish",
-  "language": "Spanish"
+  "language": "Any"
 }

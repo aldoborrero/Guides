@@ -1,7 +1,7 @@
 {
   "trash_id": "a3d41c8719be6364950c58559e502e6a",
   "name": "[Spanish] HD Bluray + WEB",
-  "trash_description": "Spanish audio preferred (Castellano id 3 / Latino id 34), layered on the base HD Bluray + WEB quality logic. DRAFT — validate scores against real releases.",
+  "trash_description": "Prefer Spanish audio (Castellano id 3 / Latino id 34, +title fallback) on the base HD Bluray + WEB quality logic; falls back gracefully (no rejection CF, minFormatScore 0). DRAFT — validate scores against your releases.",
   "trash_url": "https://trash-guides.info/Radarr/radarr-setup-quality-profiles/#hd-bluray-web",
   "group": 1,
   "upgradeAllowed": true,
@@ -9,7 +9,7 @@
   "minFormatScore": 0,
   "cutoffFormatScore": 10000,
   "minUpgradeFormatScore": 1,
-  "language": "Spanish",
+  "language": "Any",
   "items": [
     {
       "name": "Bluray-1080p",
@@ -145,6 +145,7 @@
     "Castellano": "9c3f6f8b6811693680339fba324370e3",
     "Latino": "908b06e60bc57e7cbb1246694de06af5",
     "Language: Original + Spanish": "58011425cad167d7cbf40b8dc673949d",
+    "Spanish P2P Groups": "c374070919f2954187af8566201a1116",
     "MULTi": "4b900e171accbfb172729b63323ea8ca"
   },
   "trash_score_set": "spanish"

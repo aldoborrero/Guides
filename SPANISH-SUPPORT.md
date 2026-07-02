@@ -1,73 +1,77 @@
 # Spanish language support (fork addition)
 
-This fork adds **Spanish** as a first-class language, mirroring how the upstream
-guide implements French and German (detection custom formats + a named
-`trash_score_set` + language quality profiles). Everything here is **additive** —
-no upstream files were modified — so `git fetch upstream && git merge` stays clean.
+Adds **Spanish** as a first-class language, mirroring how upstream implements French
+and German (detection custom formats + a named `trash_score_set` + language quality
+profiles). **Additive only** — no upstream files modified, so `git fetch upstream &&
+git merge` stays clean.
 
-> **Status: MVP / DRAFT.** The structure is correct and consumable today, but the
-> score values and any title-regex should be validated against real Spanish release
-> names before you rely on them. See "Extending" below.
+Design is grounded in the Radarr/Sonarr `LanguageParser` source, the TRaSH French
+pattern, and **validation against 1,102 real release titles** from live indexers.
 
-## What was added
+> **Status: MVP+, DRAFT scores.** Structure and regexes are validated; the point
+> values are sensible defaults — tune them against your own library.
 
-Custom formats (`docs/json/{radarr,sonarr}/cf/`):
+## Design decisions (why it's built this way)
 
-| name | detection | score (`spanish` set) |
+- **Detection lives in custom formats, `language: Any` on the profile.** Radarr's
+  profile `language` field is *mutually exclusive* with language CFs (TRaSH), and
+  Sonarr v4 has no language field — so both apps use the identical CF set.
+- **Prefer, don't require.** The default profile has **no rejection CF** and
+  `minFormatScore: 0`: Spanish releases rank on top; if none exist, a non-Spanish
+  release still scores ≥ 0 and is grabbed. Pair with **Bazarr** (Castellano + Latino
+  subtitle languages) so original-audio + Spanish subs is a clean fallback.
+- **Audio-id OR title.** Each detection CF matches `LanguageSpecification` (id 3 / 34)
+  **or** a title regex — because Radarr's parser misses `ESP`/`SPA`/`CAST`, and scene
+  releases often ship undefined language metadata.
+- **`MULTi` is never scored alone** — in real indexers it's overwhelmingly *French*
+  (`MULTi.VFF`). Only `Language: Original + Spanish` (which *requires* a Spanish
+  track) rewards multi-audio.
+
+## What was added (`docs/json/{radarr,sonarr}/cf/` + `.../quality-profiles/`)
+
+| CF | detection | score (`spanish` set) |
 |---|---|---|
-| `Castellano` | `LanguageSpecification` value **3** (Spanish) | 500 |
-| `Latino` | `LanguageSpecification` value **34** (Spanish (Latino)) | 500 |
-| `Language: Original + Spanish` | Original **and** Spanish audio **and** `MULTi` in title | 500 |
+| `Castellano` | audio id **3** OR title `Castellano/CAST/Español/ESP/SPA(NISH)` (guards Latino) | 500 |
+| `Latino` | audio id **34** OR title `Latino` | 450 |
+| `Language: Original + Spanish` | Original **and** Spanish audio **and** `MULTi` title | 500 |
+| `Spanish P2P Groups` | title `GrupoTS/DragsterPS/HDOlimpo/…` (DRAFT list) | 200 |
+| `Language: Not Spanish` | NOT id 3 and NOT id 34 (for the *require* variant) | 0 (see below) |
 
-Quality profiles (`docs/json/{radarr,sonarr}/quality-profiles/`), built on the base
-`HD Bluray + WEB` / `WEB-1080p` quality logic with `trash_score_set: spanish` and
-`language: Spanish`:
-
-| service | profile name | trash_id |
+| service | profile | trash_id |
 |---|---|---|
 | radarr | `[Spanish] HD Bluray + WEB` | `a3d41c8719be6364950c58559e502e6a` |
 | sonarr | `[Spanish] WEB-1080p` | `f4d43cecb2d689b920c595242eedfb60` |
 
-CF `trash_id`s are the md5 of a stable slug (`spanish-castellano`, `spanish-latino`,
-`language-original-plus-spanish`) — regeneratable and collision-safe.
+## Prefer vs require (the one knob)
 
-## How it scores
-
-The profile uses the `spanish` score set: the three Spanish CFs score +500, and
-every base custom format it references (HD/WEB tiers, Repack, unwanted) falls back
-to its `default` score automatically. So a release scores its normal TRaSH quality
-value **plus 500 if it carries a Spanish audio track** — Spanish-preferred, graceful
-fallback when no Spanish release exists.
+The default is **prefer**. To **hard-require Spanish** (only ever grab Spanish audio):
+give `Language: Not Spanish` a score of **-10000** (add a `spanish-strict` column, or
+override in your config) — any non-Spanish release then sinks below `minFormatScore`
+and is rejected. Only do this for content you know exists in Spanish, or Radarr/Sonarr
+will search forever for titles that have no Spanish release.
 
 ## Consuming it (configarr)
 
-Point `trash.path` at this fork and import by trash_id — either standalone or
-**merged into a profile you already define** (your own scores win):
-
 ```yaml
-radarr:
-  instances:
-    movies:
-      trash:
-        source: local
-        path: /path/to/this/fork
-        quality_profiles:
-          - trash_id: a3d41c8719be6364950c58559e502e6a
-            # name: WEB-1080p Spanish Dual   # <- set to merge into your profile
+trash:
+  source: local
+  path: /path/to/this/fork
+  quality_profiles:
+    - trash_id: a3d41c8719be6364950c58559e502e6a
+      # name: WEB-1080p Spanish Dual   # <- set to MERGE into your own profile
 ```
 
-## Extending (roadmap to full FR/DE parity)
+## Roadmap to full FR/DE parity
 
-- **Separate Castellano vs Latino** profiles + `spanish-castellano` / `spanish-latino`
-  score sets (upstream French splits VF/VO/VOSTFR this way).
-- **VOSE** (subtitled) CF + `spanish-vose` score set + profile.
-- **Anime**: a `[Spanish] Anime` profile + `spanish-anime-*` score set; add a
-  `spanish-anime-*` entry to the existing `cr.json` (Crunchyroll carries LatAm
-  Spanish) paired with `LanguageSpecification value:34` so source alone isn't enough.
-- **Spanish release-group tiers** (`spanish-{web,hd-bluray}-tier-*`), like the French set.
-- **Title tokens** (`Castellano`, `CAST`, `ESP`, `VOSE`, `Latino`) via
-  `ReleaseTitleSpecification`, validated on regex101 (ambiguous — needs a real corpus).
-- **Docs + `quality-profile-groups/groups.json`** "Spanish" block for upstreaming.
+- Separate **Castellano / Latino / VOSE personas** (`spanish-castellano`,
+  `spanish-latino`, `spanish-vose` score sets + a profile each), like French VF/VO/VOSTFR.
+- **Anime** `[Spanish] Anime` profile: Crunchyroll/PuyaSubs source proxies **paired**
+  with `LanguageSpecification 34` (CR alone is often JP-audio/ES-subs, not ES dub).
+- **Source proxies**: Movistar+/ATRESplayer/RTVE/Vix (strong, standalone); NF/AMZN/
+  DSNP/MAX (weak — must pair with a language check).
+- **Release-group tiers** validated from your own indexer history (the P2P-group list
+  above is a small verified starter).
+- Docs + `quality-profile-groups/groups.json` "Spanish" block for upstreaming.
 
 ## Syncing upstream
 

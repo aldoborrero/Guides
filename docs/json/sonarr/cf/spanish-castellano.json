@@ -7,12 +7,21 @@
   "includeCustomFormatWhenRenaming": false,
   "specifications": [
     {
-      "name": "Spanish (Castellano)",
+      "name": "Spanish (audio id 3)",
       "implementation": "LanguageSpecification",
       "negate": false,
-      "required": true,
+      "required": false,
       "fields": {
         "value": 3
+      }
+    },
+    {
+      "name": "Castellano (title)",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "\\b(?:Castellano|CAST|Espa(?:ñol|nol)(?![ ._-]?Latino)|ESP(?![ ._-]?Latino)|SPA(?:NISH)?)\\b"
       }
     }
   ]

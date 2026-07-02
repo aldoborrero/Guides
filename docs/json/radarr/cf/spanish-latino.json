@@ -1,18 +1,27 @@
 {
   "trash_id": "908b06e60bc57e7cbb1246694de06af5",
   "trash_scores": {
-    "spanish": 500
+    "spanish": 450
   },
   "name": "Latino",
   "includeCustomFormatWhenRenaming": false,
   "specifications": [
     {
-      "name": "Spanish (Latino)",
+      "name": "Spanish Latino (audio id 34)",
       "implementation": "LanguageSpecification",
       "negate": false,
-      "required": true,
+      "required": false,
       "fields": {
         "value": 34
+      }
+    },
+    {
+      "name": "Latino (title)",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "\\b(?:Latino|LATINO|Espa(?:ñol|nol)[ ._-]?Latino|Spa\\(Latino\\))\\b"
       }
     }
   ]

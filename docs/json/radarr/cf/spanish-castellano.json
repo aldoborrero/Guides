@@ -1,0 +1,19 @@
+{
+  "trash_id": "9c3f6f8b6811693680339fba324370e3",
+  "trash_scores": {
+    "spanish": 500
+  },
+  "name": "Castellano",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "Spanish (Castellano)",
+      "implementation": "LanguageSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "trash_id": "58011425cad167d7cbf40b8dc673949d",
+  "trash_scores": {
+    "spanish": 500
+  },
+  "name": "Language: Original + Spanish",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "Original Language",
+      "implementation": "LanguageSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": -2
+      }
+    },
+    {
+      "name": "Spanish Language",
+      "implementation": "LanguageSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": 3
+      }
+    },
+    {
+      "name": "MULTi",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": "\\b(MULTi)(\\b|\\d)"
+      }
+    }
+  ]
+}

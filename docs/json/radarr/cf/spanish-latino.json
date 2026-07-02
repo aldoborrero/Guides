@@ -1,0 +1,19 @@
+{
+  "trash_id": "908b06e60bc57e7cbb1246694de06af5",
+  "trash_scores": {
+    "spanish": 500
+  },
+  "name": "Latino",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "Spanish (Latino)",
+      "implementation": "LanguageSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": 34
+      }
+    }
+  ]
+}
